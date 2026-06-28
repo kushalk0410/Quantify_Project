@@ -1,0 +1,42 @@
+[
+  {
+    "raw": "Received Rs.5000 from Rahul Sharma",
+    "amount": 5000.0,
+    "type": "credit",
+    "merchant": "Rahul Sharma",
+    "description": "Received ₹5,000 from Rahul Sharma",
+    "category": "Miscellaneous",
+    "timestamp": "2026-06-28 12:55",
+    "id": 1
+  },
+  {
+    "raw": "INR 55000 credited to your account. Salary from Infosys Ltd",
+    "amount": 55000.0,
+    "type": "credit",
+    "merchant": "Infosys Ltd",
+    "description": "Received ₹55,000 from Infosys Ltd",
+    "category": "Income",
+    "timestamp": "2026-06-28 12:56",
+    "id": 2
+  },
+  {
+    "raw": "Rs. 250 cashback credited via Google Pay",
+    "amount": 250.0,
+    "type": "credit",
+    "merchant": "Unknown",
+    "description": "Received ₹250 from Unknown",
+    "category": "Income",
+    "timestamp": "2026-06-28 12:56",
+    "id": 3
+  },
+  {
+    "raw": "Rs. 400 paid to Blinkit via UPI",
+    "amount": -400.0,
+    "type": "debit",
+    "merchant": "Blinkit",
+    "description": "Paid ₹400 to Blinkit",
+    "category": "Food & Dining",
+    "timestamp": "2026-06-28 12:56",
+    "id": 4
+  }
+]

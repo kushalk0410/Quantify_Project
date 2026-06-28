@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPI Money Manager</title>
+  <link rel="stylesheet" href="static/css/style.css" />
+</head>
+<body>
+
+  <!-- ── TOP HEADER ─────────────────────────────────────────────── -->
+  <header class="app-header">
+    <div class="header-left">
+      <span class="logo-icon">₹</span>
+      <div>
+        <h1 class="app-title">UPI Money Manager</h1>
+        <p class="app-sub">Your personal spending dashboard</p>
+      </div>
+    </div>
+    <div class="balance-pill" id="balance-pill">Balance: ₹ —</div>
+  </header>
+
+  <!-- ── ANALYTICS BLOCK ────────────────────────────────────────── -->
+  <section class="analytics-block">
+
+    <!-- Top metric cards row -->
+    <div class="metric-cards">
+      <div class="metric-card income">
+        <span class="metric-label">Total Income</span>
+        <span class="metric-value" id="total-income">₹0</span>
+      </div>
+      <div class="metric-card expense">
+        <span class="metric-label">Total Expense</span>
+        <span class="metric-value" id="total-expense">₹0</span>
+      </div>
+      <div class="metric-card balance">
+        <span class="metric-label">Net Balance</span>
+        <span class="metric-value" id="net-balance">₹0</span>
+      </div>
+      <div class="metric-card count">
+        <span class="metric-label">Transactions</span>
+        <span class="metric-value" id="total-count">0</span>
+      </div>
+    </div>
+
+    <!-- Category progress bars -->
+    <div class="tracks-header">
+      <span class="section-title" style="margin-bottom:0">Spending by Category</span>
+    </div>
+    <div class="category-tracks" id="category-tracks">
+      <p class="tracks-empty">No transactions yet.</p>
+    </div>
+
+  </section>
+
+  <!-- ── ADD TRANSACTION ────────────────────────────────────────── -->
+  <section class="add-section">
+    <h2 class="section-title">Paste a UPI Alert</h2>
+    <div class="add-row">
+      <textarea
+        id="raw-input"
+        class="raw-input"
+        rows="2"
+        placeholder='e.g. "Rs. 350 debited for Zomato order via UPI"'
+      ></textarea>
+      <button class="add-btn" onclick="addTransaction()">Add ➜</button>
+    </div>
+
+    <!-- Quick sample buttons -->
+    <div class="samples">
+      <span class="sample-label">Try:</span>
+      <button class="sample-btn" onclick="fillSample('Rs. 350 debited for Zomato order via UPI')">🍔 Zomato</button>
+      <button class="sample-btn" onclick="fillSample('Rs. 199 paid to Uber ride via PhonePe')">🚗 Uber</button>
+      <button class="sample-btn" onclick="fillSample('INR 55000 credited to your account. Salary from Infosys Ltd')">💰 Salary</button>
+      <button class="sample-btn" onclick="fillSample('Rs. 499 debited for Netflix subscription renewal')">🎬 Netflix</button>
+      <button class="sample-btn" onclick="fillSample('Rs. 1299 paid to Amazon for order #123')">🛒 Amazon</button>
+      <button class="sample-btn" onclick="fillSample('Rs. 250 cashback credited via Google Pay')">💸 Cashback</button>
+      <button class="sample-btn" onclick="fillSample('Rs. 499 debited for Airtel recharge')">⚡ Airtel</button>
+      <button class="sample-btn" onclick="fillSample('Rs. 400 paid to Blinkit via UPI')">🛍️ Blinkit</button>
+    </div>
+  </section>
+
+  <!-- ── SEARCH & FILTER ─────────────────────────────────────────── -->
+  <section class="filter-section">
+    <div class="filter-row">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="search-input"
+          class="search-input"
+          placeholder="Search by merchant or description…"
+          oninput="applyFilters()"
+        />
+        <button class="clear-search" id="clear-search" onclick="clearSearch()" style="display:none">✕</button>
+      </div>
+      <select id="cat-filter" class="cat-filter-select" onchange="applyFilters()">
+        <option value="">All Categories</option>
+        <option value="Food & Dining">🍔 Food & Dining</option>
+        <option value="Travel">🚗 Travel</option>
+        <option value="Shopping">🛒 Shopping</option>
+        <option value="Bills & Utilities">⚡ Bills & Utilities</option>
+        <option value="Entertainment">🎬 Entertainment</option>
+        <option value="Income">💰 Income</option>
+        <option value="Miscellaneous">📌 Miscellaneous</option>
+      </select>
+    </div>
+    <div id="filter-status" class="filter-status" style="display:none"></div>
+  </section>
+
+  <!-- ── TRANSACTION FEED ───────────────────────────────────────── -->
+  <section class="feed-section">
+    <div id="transaction-feed" class="transaction-feed">
+      <p class="empty-state" id="empty-state">Loading transactions…</p>
+    </div>
+  </section>
+
+  <script src="static/js/app.js"></script>
+</body>
+</html>
